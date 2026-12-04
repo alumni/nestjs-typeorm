@@ -1,6 +1,10 @@
 import { ModuleMetadata, Provider, Type } from '@nestjs/common';
 import { DataSource, DataSourceOptions } from 'typeorm';
 
+type DistributiveOmit<T, K extends keyof any> = T extends any
+  ? Omit<T, K>
+  : never;
+
 /**
  * @publicApi
  */
@@ -43,7 +47,7 @@ export type TypeOrmModuleOptions = {
    * and it will have to implement own retry mechanism (if necessary).
    */
   manualInitialization?: boolean;
-} & Partial<DataSourceOptions>;
+} & Partial<DistributiveOmit<DataSourceOptions, 'name'>>;
 
 /**
  * @publicApi
